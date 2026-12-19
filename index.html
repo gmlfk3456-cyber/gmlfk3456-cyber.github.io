@@ -585,8 +585,8 @@ html[data-align="right"] .board-actions{ text-align:right; }
 }
 .site-footer .logo{ color:var(--on-accent); }
 .footer-top{
-  display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr);
-  gap:clamp(28px, 4.5vw, 72px); padding-bottom:34px;
+  display:grid; grid-template-columns:1fr;
+  gap:0; padding-bottom:28px;
   border-bottom:1px solid rgba(var(--on-accent-rgb), .16);
 }
 .footer-brand p{ margin:18px 0 0; max-width:440px; font-size:.94rem; line-height:1.85; color:rgba(var(--on-accent-rgb), .78); word-break:keep-all; }
@@ -599,15 +599,21 @@ html[data-align="right"] .board-actions{ text-align:right; }
 .footer-quick{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:18px; }
 .footer-quick a{ font-size:.88rem; font-weight:700; color:rgba(var(--on-accent-rgb), .82); text-decoration:none; }
 .footer-quick a:hover{ color:#fff; text-decoration:underline; }
-.biz-title{ margin:0 0 12px; font-size:.8rem; font-weight:800; letter-spacing:.18em; color:var(--gold-soft); }
-.biz-info{ margin:0; display:grid; gap:7px; }
-.biz-info > div{ display:flex; gap:14px; font-size:.88rem; line-height:1.6; }
-.biz-info dt{ flex:none; width:104px; color:rgba(var(--on-accent-rgb), .58); }
-.biz-info dd{ margin:0; color:rgba(var(--on-accent-rgb), .9); word-break:keep-all; }
-.biz-info dd a{ color:inherit; text-decoration:none; }
+/* 사업자 정보 — 작고 연한 일자 한 줄 (자리 부족하면 자연스럽게 줄바꿈) */
+.biz-line{
+  display:flex; flex-wrap:wrap; align-items:center;
+  margin:0; padding:16px 0 0;
+  font-size:12px; line-height:1.75; letter-spacing:.005em; font-weight:400;
+  color:rgba(var(--on-accent-rgb), .5);
+  word-break:keep-all;
+}
+.biz-item{ display:inline-flex; align-items:baseline; white-space:nowrap; }
+.biz-item:not(:last-child)::after{ content:"·"; margin:0 8px; opacity:.65; }
+.biz-item a{ color:inherit; text-decoration:none; }
+.biz-item a:hover{ text-decoration:underline; }
 .footer-bottom{
   display:flex; justify-content:space-between; align-items:center; gap:8px 18px; flex-wrap:wrap;
-  padding-top:20px; font-size:.8rem; color:rgba(var(--on-accent-rgb), .62);
+  padding-top:14px; font-size:.8rem; color:rgba(var(--on-accent-rgb), .62);
 }
 @media (min-width: 761px) and (max-width: 1440px){
   /* PC 우하단 플로팅 상담 버튼이 푸터 사업자 정보를 가리지 않도록 여유를 둔다 */
@@ -736,7 +742,7 @@ html.js .reveal.in{ opacity:1; transform:none; }
   .about-grid{ grid-template-columns:1fr; }
   .about-media{ max-width:620px; }
   .post-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  .footer-top{ grid-template-columns:1fr; gap:28px; }
+  .footer-top{ grid-template-columns:1fr; }
 }
 @media (max-width: 760px){
   :root{ --header-h:64px; }
@@ -761,8 +767,8 @@ html.js .reveal.in{ opacity:1; transform:none; }
   .contact-tips{ flex-direction:column; align-items:flex-start; }
   .contact-tips ul{ flex-direction:column; gap:7px; }
   .section{ padding:68px 0; }
-  .biz-info > div{ flex-direction:column; gap:0; }
-  .biz-info dt{ width:auto; }
+  .biz-line{ font-size:11.5px; padding-top:14px; }
+  .biz-item:not(:last-child)::after{ margin:0 6px; }
   .footer-bottom{ flex-direction:column; align-items:flex-start; }
   .about-media{ grid-template-columns:1fr 1fr; gap:10px; }
   .about-media figure:nth-child(2){ margin-top:28px; }
@@ -1067,8 +1073,8 @@ html.js .reveal.in{ opacity:1; transform:none; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
         </span>
         <h3>오시는 길</h3>
-        <p class="contact-value">경기도 고양시 덕양구 동헌로 378-9, 7동 201호</p>
-        <p class="contact-desc">고양동 평산하이츠빌라 · 방문 상담은 미리 연락 주시면 반갑게 맞이하겠습니다.</p>
+        <p class="contact-value">경기도 고양시 덕양구 동헌로 378-9</p>
+        <p class="contact-desc">방문 상담은 미리 연락 주시면 반갑게 맞이하겠습니다.</p>
         <a class="btn btn-light" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%EB%8F%99%ED%97%8C%EB%A1%9C%20378-9" target="_blank" rel="noopener noreferrer">지도에서 보기</a>
       </div>
     </div>
@@ -1117,20 +1123,18 @@ html.js .reveal.in{ opacity:1; transform:none; }
         </div>
       </div>
 
-      <div class="biz">
-        <p class="biz-title">사업자 정보</p>
-        <dl class="biz-info">
-          <div><dt>상호명</dt><dd>동헌온실 자동화시스템</dd></div>
-          <div><dt>대표자명</dt><dd>윤재</dd></div>
-          <div><dt>사업자등록번호</dt><dd>713-59-00517</dd></div>
-          <div><dt>업태 / 종목</dt><dd>건설업 / 비닐하우스 설치공사</dd></div>
-          <div><dt>소재지</dt><dd>경기도 고양시 덕양구 동헌로 378-9, 7동 201호(고양동, 평산하이츠빌라)</dd></div>
-          <div><dt>연락처</dt><dd><a class="js-phone js-tel" href="tel:01050031338">010-5003-1338</a></dd></div>
-          <div><dt>팩스</dt><dd>050-4149-1338</dd></div>
-          <div><dt>이메일</dt><dd><a href="mailto:gata7457@naver.com">gata7457@naver.com</a></dd></div>
-        </dl>
-      </div>
     </div>
+
+    <p class="biz-line" aria-label="사업자 정보">
+      <span class="biz-item">동헌온실 자동화시스템</span>
+      <span class="biz-item">대표 윤재</span>
+      <span class="biz-item">사업자등록번호 713-59-00517</span>
+      <span class="biz-item">업태/종목 건설업 / 비닐하우스 설치공사</span>
+      <span class="biz-item">소재지 경기도 고양시 덕양구 동헌로 378-9</span>
+      <span class="biz-item">전화 <a class="js-phone js-tel" href="tel:01050031338">010-5003-1338</a></span>
+      <span class="biz-item">팩스 050-4149-1338</span>
+      <span class="biz-item">이메일 <a href="mailto:gata7457@naver.com">gata7457@naver.com</a></span>
+    </p>
 
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> 동헌온실. 무단 전재·복제를 금합니다.</span>
