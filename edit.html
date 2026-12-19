@@ -845,28 +845,39 @@ html[data-align="right"] .hero-note{ margin-left:auto; }
   50%{ transform:scale(1.07) translate3d(-1.0%, -1.0%, 0) rotate(-.3deg); }
   100%{ transform:scale(1.10) translate3d(1.0%, -.6%, 0) rotate(.3deg); }
 }
-/* 회사소개(#about) 오른쪽 원본 사진 2장 — 깔끔한 둥근 모서리 카드(2열 엇갈림 배치) */
-.about-media{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px, 1.6vw, 22px); align-items:start; }
+/* 회사소개(#about) 오른쪽 원본 사진 2장 — 깔끔한 둥근 모서리 카드(크게크게 · 2열 엇갈림 / 모바일 1열 큰 카드) */
+@media (min-width:1100px){
+  .about-grid{ grid-template-columns:minmax(0, .70fr) minmax(0, 1.30fr); gap:clamp(28px, 3.6vw, 56px); }
+}
+@media (min-width:761px) and (max-width:1099px){
+  .about-grid{ grid-template-columns:minmax(0, .74fr) minmax(0, 1.26fr); gap:clamp(24px, 3vw, 36px); }
+}
+.about-media{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px, 1.8vw, 24px); align-items:start; max-width:none; }
 html .about-media figure{
   position:relative; margin:0; padding:0; overflow:hidden; border:0; border-radius:16px;
   background:var(--bg-soft); box-shadow:0 18px 40px rgba(27,59,43,.12);
   transform-origin:50% 60%;
 }
-.about-media figure:nth-child(2){ margin-top:clamp(28px, 4vw, 56px); }
+.about-media figure:nth-child(2){ margin-top:clamp(36px, 4.6vw, 72px); }
 .about-media img{
   display:block; width:100%; height:auto; max-width:100%; aspect-ratio:4 / 5; object-fit:cover;
   transform-origin:50% 50%;
   transition:transform 1.2s cubic-bezier(.2,.7,.2,1);
 }
 .about-media figure:hover img{ transform:scale(1.05); }
+@media (max-width:980px){
+  .about-grid{ grid-template-columns:1fr; gap:clamp(26px, 4vw, 40px); }
+  .about-media{ max-width:none; }
+}
 @media (max-width:760px){
-  .about-media{ gap:10px; }
-  .about-media figure:nth-child(2){ margin-top:28px; }
+  /* 모바일: 2열로 쪼그라든 사진 대신 1열 큰 카드 2장(두 번째는 살짝 오른쪽으로 엇갈림) */
+  .about-media{ grid-template-columns:1fr; gap:16px; }
+  .about-media figure:nth-child(1){ width:100%; }
+  .about-media figure:nth-child(2){ width:92%; margin-top:0; margin-left:auto; }
 }
 @media (max-width:380px){
-  .about-media{ gap:8px; }
-  html .about-media figure{ border-radius:14px; }
-  .about-media figure:nth-child(2){ margin-top:20px; }
+  .about-media{ gap:12px; }
+  html .about-media figure{ border-radius:16px; }
 }
 .case-card .card-media img{
   transform-origin:50% 50%;
@@ -2377,6 +2388,91 @@ html.is-text-editing [data-edit]:empty::before{ content:"글자를 입력하세�
   #design-panel, #design-backdrop, #design-fab, #textedit-fab{ transition:none; }
 }
 
+/* ---------- 🚀 바로 손님용에 올리기 (버튼 · 토큰 안내 모달) ---------- */
+.ed-btn-upload{
+  grid-column:1 / -1;
+  background:linear-gradient(135deg, #1E7B4F, #14563A); color:#fff;
+  box-shadow:0 8px 18px rgba(20, 86, 58, .24);
+}
+.ed-btn-upload:hover{ background:linear-gradient(135deg, #1A6B45, #0F4630); }
+.ed-btn-upload:active{ transform:translateY(1px); }
+.ed-btn-upload:focus-visible{ outline:2px solid #1E7B4F; outline-offset:2px; }
+
+.ed-upload-modal{
+  position:fixed; inset:0; z-index:10060;
+  display:flex; align-items:center; justify-content:center;
+  padding:18px;
+  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",dotum,sans-serif;
+}
+.ed-upload-modal[hidden]{ display:none; }
+.ed-upload-card, .ed-upload-card *{ box-sizing:border-box; }
+.ed-upload-backdrop{ position:absolute; inset:0; background:rgba(10, 20, 15, .58); }
+.ed-upload-card{
+  position:relative; z-index:1;
+  width:min(520px, 100%); max-height:86vh; max-height:86dvh; overflow-y:auto;
+  background:#fff; color:#1C2620; border-radius:16px;
+  box-shadow:0 24px 60px rgba(0, 0, 0, .30);
+  padding:18px 18px 16px;
+  -webkit-overflow-scrolling:touch;
+}
+.ed-upload-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.ed-upload-head strong{ font-size:1.02rem; font-weight:800; letter-spacing:-.01em; color:#1B241F; }
+#ed-upload-close{
+  flex:none; width:38px; height:38px; border:0; border-radius:10px;
+  background:#F0F3F1; color:#28352D; font-size:1rem; font-weight:800; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#ed-upload-close:hover{ background:#E7ECE9; }
+.ed-upload-step[hidden]{ display:none; }
+.ed-upload-lead{ margin:0 0 8px; font-size:.95rem; font-weight:700; line-height:1.55; color:#1B241F; word-break:keep-all; }
+.ed-upload-sub{ margin:0 0 12px; font-size:.84rem; color:#5B6B62; line-height:1.55; word-break:keep-all; }
+.ed-upload-label{ display:block; margin:12px 0 6px; font-size:.8rem; font-weight:800; color:#28352D; }
+.ed-upload-input{
+  display:block; width:100%; min-height:46px; padding:10px 12px;
+  border:1px solid #CBD5CF; border-radius:10px; background:#fff;
+  font-family:inherit; font-size:.9rem; color:#1B241F;
+}
+.ed-upload-input:focus{ outline:2px solid #1E7B4F; outline-offset:1px; border-color:#1E7B4F; }
+.ed-upload-guide{
+  margin:10px 0 0; padding:10px 12px 10px 28px;
+  background:#F4F8F5; border:1px solid #DFE9E2; border-radius:10px;
+  font-size:.79rem; line-height:1.6; color:#34443A; word-break:keep-all;
+}
+.ed-upload-guide li{ margin:0 0 5px; }
+.ed-upload-guide li:last-child{ margin-bottom:0; }
+.ed-upload-guide a{ color:#1E7B4F; font-weight:800; text-decoration:underline; word-break:break-all; }
+.ed-upload-guide code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.75rem; background:#E8F0EB; padding:1px 4px; border-radius:4px; word-break:break-all; }
+.ed-upload-err{
+  margin:10px 0 0; padding:9px 11px; border-radius:9px;
+  background:#FFF3F2; border:1px solid #EBC6C1; color:#A02C22;
+  font-size:.82rem; font-weight:700; line-height:1.5; word-break:keep-all;
+}
+.ed-upload-err.is-info{ background:#F1F7F3; border-color:#CFE2D6; color:#1E5B3D; }
+.ed-upload-tokenstate{
+  margin:12px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;
+  font-size:.78rem; color:#5B6B62;
+}
+.ed-upload-linkbtn{
+  border:0; background:none; padding:2px 4px; cursor:pointer;
+  font-family:inherit; font-size:.78rem; font-weight:800;
+  color:#1E7B4F; text-decoration:underline;
+  -webkit-tap-highlight-color:transparent;
+}
+.ed-upload-linkbtn.ed-upload-danger{ color:#A02C22; }
+.ed-upload-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:stretch; }
+.ed-upload-actions .ed-btn{ flex:1 1 160px; display:inline-flex; align-items:center; justify-content:center; text-align:center; }
+.ed-upload-actions [hidden]{ display:none !important; }
+.ed-upload-status{ margin:4px 0 0; font-size:.94rem; font-weight:800; line-height:1.55; color:#1B241F; word-break:keep-all; }
+.ed-upload-status.is-ok{ color:#14653F; }
+.ed-upload-status.is-err{ color:#A02C22; }
+.ed-upload-detail{ margin:10px 0 0; font-size:.8rem; color:#5B6B62; line-height:1.55; word-break:break-all; }
+.ed-upload-link{ text-decoration:none; }
+@media (max-width:420px){
+  .ed-upload-modal{ padding:12px; }
+  .ed-upload-card{ padding:15px 14px 14px; border-radius:14px; }
+  .ed-upload-actions .ed-btn{ flex:1 1 100%; }
+  .ed-upload-actions .ed-upload-linkbtn{ flex:1 1 100%; min-height:38px; }
+}
 </style>
 <div id="design-editor-root">
   <button type="button" id="design-fab" aria-controls="design-panel" aria-expanded="false">🎨 디자인 편집</button>
@@ -2744,9 +2840,61 @@ html.is-text-editing [data-edit]:empty::before{ content:"글자를 입력하세�
     <div class="ed-foot">
       <button type="button" id="ed-preview-toggle" class="ed-btn ed-btn-ghost">👁️ 손님 화면 미리보기</button>
       <button type="button" id="ed-save" class="ed-btn ed-btn-primary">💾 손님용(공개용) HTML 저장</button>
+      <button type="button" id="ed-upload" class="ed-btn ed-btn-upload" data-editor-only>🚀 바로 손님용에 올리기</button>
       <p class="ed-note" id="ed-msg" role="status" aria-live="polite">바꾸는 즉시 이 기기에 자동저장돼요.</p>
     </div>
   </aside>
+
+  <!-- ================= 🚀 바로 손님용에 올리기 (GitHub Pages 업로드) ================= -->
+  <div id="ed-upload-modal" class="ed-upload-modal" data-editor-only hidden>
+    <div class="ed-upload-backdrop" data-upload-close></div>
+    <div class="ed-upload-card" role="dialog" aria-modal="true" aria-labelledby="ed-upload-title">
+      <div class="ed-upload-head">
+        <strong id="ed-upload-title">🚀 바로 손님용에 올리기</strong>
+        <button type="button" id="ed-upload-close" aria-label="올리기 창 닫기">✕</button>
+      </div>
+
+      <!-- 1) 토큰 입력 -->
+      <div id="ed-upload-token-step" class="ed-upload-step">
+        <p class="ed-upload-lead">처음 한 번만 GitHub 토큰을 넣어 두면, 다음부터는 버튼 한 번으로 손님용 사이트에 바로 올라가요.</p>
+        <label class="ed-upload-label" for="ed-upload-token">GitHub 토큰 (Personal Access Token)</label>
+        <input type="password" id="ed-upload-token" class="ed-upload-input" placeholder="ghp_... 또는 github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false">
+        <ol class="ed-upload-guide">
+          <li><a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> 에 접속해 토큰을 만들어요.</li>
+          <li><b>Fine-grained token</b>은 Repository access에서 <code>gmlfk3456-cyber.github.io</code> 저장소를 고르고 <b>Contents: Read and write</b> 권한을 줘요. <b>Classic token</b>은 <b>repo</b> 권한만 체크해요.</li>
+          <li>만든 토큰을 복사해 위 칸에 붙여넣고 <b>저장하고 올리기</b>를 누르면 끝!</li>
+        </ol>
+        <p class="ed-upload-err" id="ed-upload-token-err" role="alert" hidden></p>
+        <div class="ed-upload-actions">
+          <button type="button" id="ed-upload-token-save" class="ed-btn ed-btn-primary">💾 저장하고 올리기</button>
+          <button type="button" id="ed-upload-token-cancel" class="ed-btn ed-btn-ghost">취소</button>
+        </div>
+      </div>
+
+      <!-- 2) 올리기 확인 -->
+      <div id="ed-upload-confirm-step" class="ed-upload-step" hidden>
+        <p class="ed-upload-lead">지금 편집 중인 내용을 <b>손님용 사이트</b>에 올릴까요?</p>
+        <p class="ed-upload-sub">색·글씨·사진·게시글이 손님 화면 그대로 반영돼요. 보통 10~30초 정도 걸려요.</p>
+        <p class="ed-upload-tokenstate"><span>🔑 GitHub 토큰 저장됨</span><button type="button" id="ed-upload-token-change" class="ed-upload-linkbtn">토큰 변경</button><button type="button" id="ed-upload-token-delete" class="ed-upload-linkbtn ed-upload-danger">토큰 삭제</button></p>
+        <div class="ed-upload-actions">
+          <button type="button" id="ed-upload-confirm" class="ed-btn ed-btn-primary">🚀 손님용 사이트에 올리기</button>
+          <button type="button" id="ed-upload-cancel" class="ed-btn ed-btn-ghost">취소</button>
+        </div>
+      </div>
+
+      <!-- 3) 진행 상태 · 결과 -->
+      <div id="ed-upload-status-step" class="ed-upload-step" hidden>
+        <p id="ed-upload-status" class="ed-upload-status" role="status" aria-live="polite"></p>
+        <p class="ed-upload-detail" id="ed-upload-detail" hidden></p>
+        <div class="ed-upload-actions">
+          <a id="ed-upload-visit" class="ed-btn ed-btn-primary ed-upload-link" href="https://gmlfk3456-cyber.github.io/" target="_blank" rel="noopener" hidden>👀 손님용 사이트 보기</a>
+          <button type="button" id="ed-upload-retry" class="ed-btn ed-btn-light" hidden>다시 올리기</button>
+          <button type="button" id="ed-upload-status-change" class="ed-upload-linkbtn ed-upload-danger" hidden>토큰 변경</button>
+          <button type="button" id="ed-upload-done" class="ed-btn ed-btn-ghost">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script id="design-editor-js">
@@ -4626,6 +4774,234 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
     } catch (e) {
       setMsg('HTML을 만드는 중 문제가 생겼어요: ' + (e && e.message ? e.message : e));
     }
+  });
+
+  /* ---------- 🚀 바로 손님용에 올리기 (GitHub Pages 원클릭 업로드) ----------
+     보안: GitHub 토큰은 이 HTML 소스에 절대 넣지 않고, 사용자가 입력한 값만
+     이 브라우저의 localStorage(키 dongheon_gh_pat)에 저장한다. */
+  var GH_TOKEN_KEY = 'dongheon_gh_pat';
+  var GH_OWNER = 'gmlfk3456-cyber';
+  var GH_REPO = 'gmlfk3456-cyber.github.io';
+  var GH_BRANCH = 'main';
+  var GH_FILE_PATH = 'index.html';
+  var GH_API_URL = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_FILE_PATH;
+  var GH_PAGES_URL = 'https://gmlfk3456-cyber.github.io/';
+  var GH_COMMIT_MSG = '동헌온실 편집기에서 손님용 사이트 바로 반영';
+
+  function getGhToken(){
+    try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) { return ''; }
+  }
+  function saveGhToken(token){
+    try { localStorage.setItem(GH_TOKEN_KEY, token); return true; } catch (e) { return false; }
+  }
+  function removeGhToken(){
+    try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+  }
+  function utf8ToBase64(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk){
+      var sub = bytes.subarray(i, Math.min(i + chunk, bytes.length));
+      bin += String.fromCharCode.apply(null, sub);
+    }
+    return btoa(bin);
+  }
+  function ghErrorMessage(status, bodyText){
+    var t = String(bodyText || '');
+    if (status === 401) return '토큰이 만료됐거나 잘못됐어요. 토큰을 새로 만들어 다시 넣어 주세요.';
+    if (status === 403){
+      if (/rate limit/i.test(t)) return '요청이 너무 많아요. 잠시 뒤에 다시 시도해 주세요.';
+      return '토큰에 이 저장소를 수정할 권한이 없어요. Contents: Read and write (또는 repo) 권한을 확인해 주세요.';
+    }
+    if (status === 404) return '저장소에서 손님용 index.html을 찾지 못했어요. 토큰 권한(Contents: Read and write)을 확인해 주세요.';
+    if (status === 409) return '다른 곳에서 방금 수정돼서 충돌했어요. 「다시 올리기」를 한 번 더 눌러 주세요.';
+    if (status === 422) return '올릴 내용을 GitHub가 받아들이지 않았어요. 잠시 뒤 다시 시도해 주세요.';
+    return '올리지 못했어요 (오류 ' + status + '). 잠시 뒤 다시 시도해 주세요.';
+  }
+  /* GET으로 현재 index.html의 sha를 조회한 뒤, PUT으로 손님용 HTML(base64)을 올린다. */
+  function uploadCleanHtmlToGitHub(token, html){
+    var b64 = utf8ToBase64(html);
+    var headers = {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    return fetch(GH_API_URL, { method: 'GET', headers: headers, cache: 'no-store' }).then(function(res){
+      if (!res.ok){
+        return res.text().then(function(t){ throw { ghStatus: res.status, ghText: t }; });
+      }
+      return res.json();
+    }).then(function(info){
+      var sha = info && info.sha;
+      if (!sha) throw { ghStatus: 0, ghText: 'no sha' };
+      return fetch(GH_API_URL, {
+        method: 'PUT',
+        headers: headers,
+        body: JSON.stringify({
+          message: GH_COMMIT_MSG,
+          content: b64,
+          sha: sha,
+          branch: GH_BRANCH
+        })
+      });
+    }).then(function(res){
+      if (!res.ok){
+        return res.text().then(function(t){ throw { ghStatus: res.status, ghText: t }; });
+      }
+      return res.json();
+    });
+  }
+
+  var uploadBtn = document.getElementById('ed-upload');
+  var uploadModal = document.getElementById('ed-upload-modal');
+  var upTokStep = document.getElementById('ed-upload-token-step');
+  var upConfStep = document.getElementById('ed-upload-confirm-step');
+  var upStatStep = document.getElementById('ed-upload-status-step');
+  var upTokenInput = document.getElementById('ed-upload-token');
+  var upTokenErr = document.getElementById('ed-upload-token-err');
+  var upTokenSave = document.getElementById('ed-upload-token-save');
+  var upTokenCancel = document.getElementById('ed-upload-token-cancel');
+  var upConfirm = document.getElementById('ed-upload-confirm');
+  var upCancel = document.getElementById('ed-upload-cancel');
+  var upTokenChange = document.getElementById('ed-upload-token-change');
+  var upTokenDelete = document.getElementById('ed-upload-token-delete');
+  var upStatus = document.getElementById('ed-upload-status');
+  var upDetail = document.getElementById('ed-upload-detail');
+  var upVisit = document.getElementById('ed-upload-visit');
+  var upRetry = document.getElementById('ed-upload-retry');
+  var upStatusChange = document.getElementById('ed-upload-status-change');
+  var upDone = document.getElementById('ed-upload-done');
+  var upClose = document.getElementById('ed-upload-close');
+  var uploading = false;
+
+  function showUploadStep(step){
+    if (upTokStep) upTokStep.hidden = step !== 'token';
+    if (upConfStep) upConfStep.hidden = step !== 'confirm';
+    if (upStatStep) upStatStep.hidden = step !== 'status';
+  }
+  function setUploadTokenError(msg, isInfo){
+    if (!upTokenErr) return;
+    if (!msg){ upTokenErr.hidden = true; upTokenErr.textContent = ''; upTokenErr.classList.remove('is-info'); return; }
+    upTokenErr.hidden = false;
+    upTokenErr.textContent = msg;
+    upTokenErr.classList.toggle('is-info', !!isInfo);
+  }
+  function setUploadStatus(text, detail, kind){
+    if (upStatus){
+      upStatus.textContent = text;
+      upStatus.className = 'ed-upload-status' + (kind === 'ok' ? ' is-ok' : (kind === 'err' ? ' is-err' : ''));
+    }
+    if (upDetail){ upDetail.hidden = !detail; upDetail.textContent = detail || ''; }
+  }
+  function showUploadResultButtons(o){
+    if (upVisit) upVisit.hidden = !o.visit;
+    if (upRetry) upRetry.hidden = !o.retry;
+    if (upStatusChange) upStatusChange.hidden = !o.change;
+  }
+  function openUploadModal(){
+    if (!uploadModal) return;
+    uploadModal.hidden = false;
+    setUploadTokenError('');
+    if (getGhToken()){
+      showUploadStep('confirm');
+    } else {
+      if (upTokenInput) upTokenInput.value = '';
+      showUploadStep('token');
+      setTimeout(function(){ try { if (upTokenInput) upTokenInput.focus(); } catch (e) {} }, 60);
+    }
+  }
+  function closeUploadModal(){
+    if (uploading) return; /* 올리는 중에는 닫지 않음 */
+    if (uploadModal) uploadModal.hidden = true;
+  }
+  function backToTokenStep(infoMsg){
+    if (upTokenInput) upTokenInput.value = '';
+    showUploadStep('token');
+    setUploadTokenError(infoMsg || '', !!infoMsg);
+    setTimeout(function(){ try { if (upTokenInput) upTokenInput.focus(); } catch (e) {} }, 60);
+  }
+  function startUpload(){
+    if (uploading) return;
+    var token = getGhToken();
+    if (!token){ backToTokenStep(''); return; }
+    var html;
+    try {
+      flushSave();
+      html = buildCleanHtml();
+    } catch (e) {
+      showUploadStep('status');
+      setUploadStatus('⚠️ 손님용 HTML을 만드는 중 문제가 생겼어요: ' + (e && e.message ? e.message : e), '', 'err');
+      showUploadResultButtons({ visit: false, retry: true, change: false });
+      return;
+    }
+    uploading = true;
+    showUploadStep('status');
+    showUploadResultButtons({ visit: false, retry: false, change: false });
+    setUploadStatus('⏳ 손님용 사이트에 올리는 중...', '', 'busy');
+    uploadCleanHtmlToGitHub(token, html).then(function(){
+      uploading = false;
+      var when = '';
+      try {
+        var d = new Date();
+        var hh = String(d.getHours()); if (hh.length < 2) hh = '0' + hh;
+        var mm = String(d.getMinutes()); if (mm.length < 2) mm = '0' + mm;
+        when = hh + ':' + mm;
+      } catch (e2) {}
+      setUploadStatus('✅ 반영 완료! 30초~1분 뒤 손님용 주소에서 확인해 주세요', (when ? when + ' 올림 · ' : '') + GH_PAGES_URL, 'ok');
+      showUploadResultButtons({ visit: true, retry: false, change: false });
+      setMsg('✅ 손님용 사이트에 올렸어요. 30초~1분 뒤 확인해 주세요.');
+    }).catch(function(err){
+      uploading = false;
+      var status = (err && err.ghStatus) ? err.ghStatus : 0;
+      var msg = status ? ghErrorMessage(status, err.ghText) : '인터넷 연결을 확인하고 다시 시도해 주세요.';
+      setUploadStatus('⚠️ ' + msg, '', 'err');
+      showUploadResultButtons({ visit: false, retry: true, change: (status === 401 || status === 403) });
+    });
+  }
+
+  if (uploadBtn) uploadBtn.addEventListener('click', openUploadModal);
+  if (upClose) upClose.addEventListener('click', closeUploadModal);
+  if (upTokenCancel) upTokenCancel.addEventListener('click', closeUploadModal);
+  if (upCancel) upCancel.addEventListener('click', closeUploadModal);
+  if (upDone) upDone.addEventListener('click', closeUploadModal);
+  if (uploadModal){
+    var upCloseEls = uploadModal.querySelectorAll('[data-upload-close]');
+    for (var uci = 0; uci < upCloseEls.length; uci++) upCloseEls[uci].addEventListener('click', closeUploadModal);
+  }
+  document.addEventListener('keydown', function(ev){
+    if (ev && ev.key === 'Escape' && uploadModal && !uploadModal.hidden) closeUploadModal();
+  });
+  if (upTokenInput) upTokenInput.addEventListener('keydown', function(ev){
+    if (ev && ev.key === 'Enter'){ ev.preventDefault(); if (upTokenSave) upTokenSave.click(); }
+  });
+  if (upTokenSave) upTokenSave.addEventListener('click', function(){
+    var t = upTokenInput ? String(upTokenInput.value || '').replace(/\s+/g, '') : '';
+    if (!t){
+      setUploadTokenError('GitHub 토큰을 붙여넣어 주세요.');
+      try { if (upTokenInput) upTokenInput.focus(); } catch (e) {}
+      return;
+    }
+    if (t.length < 20){
+      setUploadTokenError('토큰이 너무 짧아요. github.com/settings/tokens 에서 만든 토큰을 그대로 붙여넣어 주세요.');
+      return;
+    }
+    if (!saveGhToken(t)){
+      setUploadTokenError('이 브라우저에서 토큰을 저장하지 못했어요. 시크릿(비공개) 모드가 아닌지 확인해 주세요.');
+      return;
+    }
+    if (upTokenInput) upTokenInput.value = '';
+    setUploadTokenError('');
+    startUpload();
+  });
+  if (upConfirm) upConfirm.addEventListener('click', function(){ startUpload(); });
+  if (upRetry) upRetry.addEventListener('click', function(){ startUpload(); });
+  if (upTokenChange) upTokenChange.addEventListener('click', function(){ backToTokenStep(''); });
+  if (upStatusChange) upStatusChange.addEventListener('click', function(){ backToTokenStep(''); });
+  if (upTokenDelete) upTokenDelete.addEventListener('click', function(){
+    removeGhToken();
+    backToTokenStep('저장된 토큰을 삭제했어요. 새 토큰을 넣어 주세요.');
   });
 
   /* ---------- 페이지를 떠날 때 대기 중인 저장 즉시 반영 ---------- */
