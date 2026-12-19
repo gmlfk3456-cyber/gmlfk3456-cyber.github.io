@@ -1004,6 +1004,17 @@ html[data-photo-filter="original"] .about-media img{ filter:none; }
 }
 .ed-cswatch:hover{ transform:scale(1.12); }
 .ed-cswatch:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+/* 선택한 글자 굵게(B) 토글 버튼 — 색상 바 맨 앞 */
+.ed-boldbtn{
+  min-width:32px; height:30px; padding:0 9px; border-radius:8px;
+  border:1px solid rgba(255,255,255,.6); background:rgba(255,255,255,.16); color:#fff;
+  font-family:Georgia, 'Times New Roman', serif; font-weight:900; font-size:1.02rem; line-height:1; letter-spacing:0;
+  cursor:pointer; flex:none; display:inline-flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.ed-boldbtn:hover{ background:rgba(255,255,255,.28); }
+.ed-boldbtn.is-active{ background:#fff; color:#1B3B2B; border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,.35); }
+.ed-boldbtn:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
 .ed-colorpick{ position:relative; display:inline-flex; align-items:center; gap:4px; min-height:28px; padding:2px 8px 2px 4px; border-radius:999px; background:rgba(255,255,255,.92); color:#1F2A24; font-size:.72rem; font-weight:800; cursor:pointer; overflow:hidden; }
 .ed-colorpick input[type="color"]{ width:24px; height:24px; padding:0; border:0; background:none; cursor:pointer; }
 .ed-colorreset{ min-height:28px; padding:3px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.5); background:rgba(255,255,255,.14); color:#fff; font-family:inherit; font-size:.72rem; font-weight:800; cursor:pointer; }
@@ -1015,6 +1026,9 @@ html[data-photo-filter="original"] .about-media img{ filter:none; }
 .ed-colorbar-post .ed-colorpick{ background:#fff; border:1px solid #D7DED9; color:#28352D; }
 .ed-colorbar-post .ed-colorreset{ border:1px solid #CBD5CF; background:#fff; color:#28352D; }
 .ed-colorbar-post .ed-colorreset:hover{ background:#EEF3F0; }
+.ed-colorbar-post .ed-boldbtn{ height:26px; min-width:28px; padding:0 8px; border:1px solid #CBD5CF; background:#fff; color:#28352D; border-radius:7px; font-size:.95rem; }
+.ed-colorbar-post .ed-boldbtn:hover{ background:#EEF3F0; }
+.ed-colorbar-post .ed-boldbtn.is-active{ background:#1F7A4D; border-color:#1F7A4D; color:#fff; box-shadow:none; }
 
 @media (max-width:760px){
   .btn-hero-phone{ min-height:52px; padding:0 22px; font-size:.96rem; }
@@ -2488,6 +2502,7 @@ html.is-text-editing [data-edit]:empty::before{ content:"글자를 입력하세�
     <span class="ed-preview-label">✏️ 글자 수정 중 — 고칠 글자를 눌러 바로 입력하세요</span>
     <button type="button" id="ed-textedit-exit">수정 끝내기</button>
     <div id="ed-colorbar" class="ed-colorbar" role="group" aria-label="선택한 글자 색상 바꾸기">
+      <button type="button" id="ed-text-bold" class="ed-boldbtn" data-text-bold="1" aria-label="선택한 글자 굵게" aria-pressed="false" title="굵게 (B)">B</button>
       <span class="ed-colorbar-label">글자색</span>
       <button type="button" class="ed-cswatch" data-text-color="#1B3B2B" style="--c:#1B3B2B" aria-label="짙은 초록" title="짙은 초록"></button>
       <button type="button" class="ed-cswatch" data-text-color="#1F7A4D" style="--c:#1F7A4D" aria-label="초록" title="초록"></button>
@@ -2802,6 +2817,7 @@ html.is-text-editing [data-edit]:empty::before{ content:"글자를 입력하세�
           <label class="ed-field"><span>제목</span><input type="text" id="ed-post-title" placeholder="예: 고양시 일산 비닐하우스 시공 상담 안내" autocomplete="off" maxlength="80"></label>
           <label class="ed-field"><span>본문</span><textarea id="ed-post-body" rows="6" placeholder="시공 소식이나 공지 내용을 적어 주세요."></textarea></label>
           <div id="ed-post-colorbar" class="ed-colorbar ed-colorbar-post" role="group" aria-label="게시글 본문 글자 색상">
+            <button type="button" id="ed-post-bold" class="ed-boldbtn" data-post-bold="1" aria-label="선택한 글자 굵게" aria-pressed="false" title="굵게 (B)">B</button>
             <span class="ed-colorbar-label">본문 글자색</span>
             <button type="button" class="ed-cswatch" data-post-color="#1B3B2B" style="--c:#1B3B2B" aria-label="짙은 초록" title="짙은 초록"></button>
             <button type="button" class="ed-cswatch" data-post-color="#1F7A4D" style="--c:#1F7A4D" aria-label="초록" title="초록"></button>
@@ -2813,7 +2829,7 @@ html.is-text-editing [data-edit]:empty::before{ content:"글자를 입력하세�
             <label class="ed-colorpick" title="직접 색 고르기"><input type="color" id="ed-post-color" value="#C0392B" aria-label="직접 색 고르기"><span>직접</span></label>
             <button type="button" id="ed-post-color-reset" class="ed-colorreset" aria-label="본문 글자 색 초기화">색 초기화</button>
           </div>
-          <p class="ed-hint">본문에서 색을 바꿀 글자(단어·문장)를 드래그한 뒤 색을 누르면 그 글자만 색이 바뀌어요.</p>
+          <p class="ed-hint">본문에서 바꿀 글자(단어·문장)를 드래그한 뒤 B(굵게)나 색을 누르면 그 글자만 바뀌어요.</p>
           <label class="ed-field"><span>날짜</span><input type="date" id="ed-post-date"></label>
           <div class="ed-field">
             <span>사진 첨부 (선택)</span>
@@ -3098,7 +3114,7 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
       for (var hk in saved.contentHtml){
         if ((Object.prototype.hasOwnProperty.call(out.content, hk) || hk === 'heroTitle') && typeof saved.contentHtml[hk] === 'string' && saved.contentHtml[hk].length < 20000){
           var cleanH = sanitizeRichHtml(saved.contentHtml[hk]);
-          if (hasRichColor(cleanH)) out.contentHtml[hk] = cleanH;
+          if (hasRichHtml(cleanH)) out.contentHtml[hk] = cleanH;
         }
       }
     }
@@ -3333,12 +3349,22 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
         else if (n.nodeType === 1){
           var tag = String(n.nodeName || '').toLowerCase();
           if (tag === 'br'){ frag.appendChild(document.createElement('br')); }
+          else if (tag === 'strong' || tag === 'b'){
+            var stEl = document.createElement('strong');
+            stEl.appendChild(walk(n));
+            frag.appendChild(stEl);
+          }
           else if (tag === 'span' || tag === 'font'){
             var col = '';
             if (n.style && n.style.color) col = normTextColor(n.style.color);
             if (!col && n.getAttribute && n.getAttribute('color')) col = normTextColor(n.getAttribute('color'));
             if (!col && n.getAttribute && n.getAttribute('style')){ var mm = /color\s*:\s*([^;]+)/i.exec(n.getAttribute('style')); if (mm) col = normTextColor(mm[1]); }
+            var fw = '';
+            if (n.style && n.style.fontWeight) fw = String(n.style.fontWeight).toLowerCase();
+            else if (n.getAttribute && n.getAttribute('style')){ var fm = /font-weight\s*:\s*([^;]+)/i.exec(n.getAttribute('style')); if (fm) fw = fm[1].replace(/^\s+|\s+$/g, '').toLowerCase(); }
+            var spanBold = (fw === 'bold' || fw === 'bolder' || parseInt(fw, 10) >= 600);
             var inner = walk(n);
+            if (spanBold){ var bw = document.createElement('strong'); bw.appendChild(inner); inner = bw; }
             if (col){ var s = document.createElement('span'); s.style.color = col; s.appendChild(inner); frag.appendChild(s); }
             else { frag.appendChild(inner); }
           }
@@ -3355,14 +3381,14 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
     holder.appendChild(walk(box));
     return holder.innerHTML;
   }
-  function hasRichColor(html){ return /<span style="color:/i.test(String(html || '')); }
+  function hasRichHtml(html){ return /(<span\s+style="color:|<strong[\s>]|<b[\s>])/i.test(String(html || '')); }
   function stripHtmlTags(s){ return String(s == null ? '' : s).replace(/<[^>]*>/g, ''); }
   function syncRichHtmlFromEl(el){
     if (!el || !state.contentHtml) return;
     var key = el.getAttribute('data-edit');
     if (!key) return;
     var clean = sanitizeRichHtml(el.innerHTML);
-    if (hasRichColor(clean)) state.contentHtml[key] = clean; else delete state.contentHtml[key];
+    if (hasRichHtml(clean)) state.contentHtml[key] = clean; else delete state.contentHtml[key];
   }
 
   /* ---------- 히어로 제목 적용 ---------- */
@@ -3376,7 +3402,7 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
     if (!h1) return;
     if (textEditMode && document.activeElement === h1) return; /* 직접 타이핑 중에는 커서를 건드리지 않음 */
     var richHero = (state.contentHtml && typeof state.contentHtml.heroTitle === 'string') ? sanitizeRichHtml(state.contentHtml.heroTitle) : '';
-    if (hasRichColor(richHero)){ if (h1.innerHTML !== richHero) h1.innerHTML = richHero; return; }
+    if (hasRichHtml(richHero)){ if (h1.innerHTML !== richHero) h1.innerHTML = richHero; return; }
     var t = String(state.heroTitle || '');
     var brand = '동헌온실';
     var idx = t.indexOf(brand);
@@ -3421,7 +3447,7 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
       var v = state.content[key];
       if (typeof v !== 'string') continue;
       var rich = (state.contentHtml && typeof state.contentHtml[key] === 'string') ? sanitizeRichHtml(state.contentHtml[key]) : '';
-      var html = hasRichColor(rich) ? rich : textToHtml(v);
+      var html = hasRichHtml(rich) ? rich : textToHtml(v);
       if (el.innerHTML !== html) el.innerHTML = html;
     }
     applyHeroTitle();
@@ -4096,6 +4122,7 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
   function setTextEdit(on){
     on = !!on;
     if (textEditMode === on){ syncTextEditUi(); return; }
+    lastTextRange = null;
     var els = document.querySelectorAll('[data-edit]');
     if (on){
       closePanel(); /* 패널이 화면을 가리지 않도록 닫고 바로 페이지 글자를 누를 수 있게 함 */
@@ -4181,6 +4208,7 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
     var sel = window.getSelection ? window.getSelection() : null;
     var host = hostOfSelection(sel);
     if (host && host.getAttribute('contenteditable') === 'true') lastTextRange = sel.getRangeAt(0).cloneRange();
+    syncTextBoldState();
   });
   function unwrapColorSpans(host, range){
     if (!host || !range) return;
@@ -4239,8 +4267,153 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
     }
     lastTextRange = null;
   }
+  /* ---------- 선택한 글자 굵게(<strong>) 토글 ---------- */
+  function textOffsetInHost(host, container, offset){
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(host);
+      r.setEnd(container, offset);
+      return r.toString().length;
+    } catch (e) { return -1; }
+  }
+  function restoreHostSelection(host, start, end){
+    var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null, false);
+    var n, pos = 0, sn = null, so = 0, en = null, eo = 0;
+    while ((n = walker.nextNode())){
+      var len = n.nodeValue.length;
+      if (sn === null && start <= pos + len){ sn = n; so = Math.max(0, start - pos); }
+      if (end <= pos + len){ en = n; eo = Math.max(0, end - pos); break; }
+      pos += len;
+    }
+    if (!sn || !en) return null;
+    var range = document.createRange();
+    try { range.setStart(sn, so); range.setEnd(en, eo); } catch (e) { return null; }
+    var sel = window.getSelection ? window.getSelection() : null;
+    if (!sel) return null;
+    sel.removeAllRanges(); sel.addRange(range);
+    return range;
+  }
+  function isBoldElement(el, stopAt){
+    while (el && el !== stopAt){
+      var tag = el.nodeName ? String(el.nodeName).toLowerCase() : '';
+      if (tag === 'strong' || tag === 'b') return true;
+      var fw = (el.style && el.style.fontWeight) ? String(el.style.fontWeight).toLowerCase() : '';
+      if (fw && (fw === 'bold' || fw === 'bolder' || parseInt(fw, 10) >= 600)) return true;
+      el = el.parentNode;
+    }
+    return false;
+  }
+  function selectionIsBold(host, range){
+    if (!host || !range || range.collapsed) return false;
+    var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null, false);
+    var n, any = false;
+    while ((n = walker.nextNode())){
+      if (!/\S/.test(n.nodeValue || '')) continue;
+      try { if (!range.intersectsNode(n)) continue; } catch (e) { continue; }
+      var seg = n.nodeValue;
+      try {
+        var nr = document.createRange();
+        nr.selectNodeContents(n);
+        if (n === range.startContainer) nr.setStart(n, range.startOffset);
+        if (n === range.endContainer) nr.setEnd(n, range.endOffset);
+        seg = nr.toString();
+      } catch (e2) {}
+      if (!/\S/.test(seg)) continue;
+      any = true;
+      if (!isBoldElement(n.parentNode, host)) return false;
+    }
+    return any;
+  }
+  function toggleStrongInRange(host, range){
+    /* 선택 범위만 <strong>으로 감싸거나(굵게) / 선택 범위의 <strong>만 풀어요(보통).
+       execCommand 는 제목·리드문처럼 CSS로 이미 굵은 글자에서 반대로 동작해 직접 토글. */
+    var wasBold = selectionIsBold(host, range);
+    var frag = range.extractContents();
+    var olds = frag.querySelectorAll ? frag.querySelectorAll('strong, b') : [];
+    for (var oi = olds.length - 1; oi >= 0; oi--){
+      var oe = olds[oi], op = oe.parentNode;
+      if (!op) continue;
+      while (oe.firstChild) op.insertBefore(oe.firstChild, oe);
+      op.removeChild(oe);
+    }
+    if (wasBold){
+      range.insertNode(frag);
+    } else {
+      var st = document.createElement('strong');
+      st.appendChild(frag);
+      range.insertNode(st);
+    }
+    /* 굵게를 풀면서 남은 빈 <strong></strong> 껍데기는 깔끔히 삭제 */
+    var left = host.querySelectorAll('strong, b');
+    for (var li = left.length - 1; li >= 0; li--){
+      var le = left[li];
+      if (le.parentNode && le.textContent === '' && !le.querySelector('br, img')) le.parentNode.removeChild(le);
+    }
+    return !wasBold;
+  }
+  function syncTextBoldState(){
+    var btn = document.getElementById('ed-text-bold');
+    if (!btn) return;
+    var sel = window.getSelection ? window.getSelection() : null;
+    var host = hostOfSelection(sel);
+    var on = false;
+    if (host && host.getAttribute('contenteditable') === 'true'){
+      on = selectionIsBold(host, sel.getRangeAt(0));
+    } else if (lastTextRange && textEditMode){
+      var nc = lastTextRange.commonAncestorContainer;
+      var el = nc && nc.nodeType === 1 ? nc : (nc ? nc.parentNode : null);
+      var host2 = (el && el.closest) ? el.closest('[data-edit]') : null;
+      if (host2 && host2.getAttribute('contenteditable') === 'true') on = selectionIsBold(host2, lastTextRange);
+    }
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function applySelectedTextBold(){
+    var sel = window.getSelection ? window.getSelection() : null;
+    var host = hostOfSelection(sel);
+    if (!host && lastTextRange && sel){
+      try { sel.removeAllRanges(); sel.addRange(lastTextRange); } catch (e) {}
+      host = hostOfSelection(sel);
+    }
+    if (!host || host.getAttribute('contenteditable') !== 'true'){
+      setMsg('먼저 굵게 바꿀 글자를 드래그해서 선택해 주세요.');
+      return;
+    }
+    try { host.focus(); } catch (eFocus) {}
+    if (lastTextRange && (!sel || !sel.rangeCount || sel.isCollapsed)){
+      try { sel.removeAllRanges(); sel.addRange(lastTextRange); } catch (eRange) {}
+    }
+    if (!sel || !sel.rangeCount || sel.getRangeAt(0).collapsed){
+      setMsg('먼저 굵게 바꿀 글자를 드래그해서 선택해 주세요.');
+      return;
+    }
+    var range = sel.getRangeAt(0);
+    var startOff = textOffsetInHost(host, range.startContainer, range.startOffset);
+    var endOff = textOffsetInHost(host, range.endContainer, range.endOffset);
+    var madeBold = toggleStrongInRange(host, range);
+    var clean = sanitizeRichHtml(host.innerHTML);
+    if (host.innerHTML !== clean) host.innerHTML = clean;
+    if (startOff >= 0 && endOff >= startOff){
+      var restored = restoreHostSelection(host, startOff, endOff);
+      if (restored) lastTextRange = restored.cloneRange();
+    }
+    var key = host.getAttribute('data-edit');
+    if (key){
+      var val = htmlToText(host);
+      setContentValue(key, val);
+      syncRichHtmlFromEl(host);
+      if (key === 'heroTitle') applyHeroTitle();
+      if (flushSave()) setMsg(madeBold ? '선택한 글자를 굵게 바꿨어요. ✓ 자동저장됨' : '선택한 글자의 굵게를 풀었어요. ✓ 자동저장됨');
+    }
+    syncTextBoldState();
+  }
   var colorBar = document.getElementById('ed-textedit-bar');
   if (colorBar){
+    var textBoldBtn = document.getElementById('ed-text-bold');
+    if (textBoldBtn){
+      textBoldBtn.addEventListener('mousedown', function(ev){ ev.preventDefault(); });
+      textBoldBtn.addEventListener('click', function(){ applySelectedTextBold(); });
+    }
     var swBtns = colorBar.querySelectorAll('[data-text-color]');
     for (var cbi = 0; cbi < swBtns.length; cbi++){
       (function(btn){
@@ -4492,6 +4665,7 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
     if (postAdd) postAdd.textContent = editing ? '✓ 수정 저장' : '＋ 게시글 등록';
     if (postCancelBtn) postCancelBtn.hidden = !editing;
     if (postHeadingEl) postHeadingEl.textContent = editing ? '✏️ 게시글 수정' : '새 글 쓰기';
+    syncPostBoldState();
   }
   function startEditPost(id){
     var post = null;
@@ -4619,8 +4793,116 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
       setMsg('선택한 글자에 색을 입혔어요. 게시글을 저장하면 반영돼요.');
     }
   }
+  /* ---------- 게시글 본문 굵게(<strong>) 토글 ---------- */
+  function tokenizePostBody(v){
+    var tokens = [];
+    var pos = 0;
+    var colorStack = [];
+    var boldDepth = 0;
+    var re = /<(\/?)(strong|b|span)\b([^>]*)>/gi;
+    var m;
+    function curColor(){ for (var ci = colorStack.length - 1; ci >= 0; ci--){ if (colorStack[ci]) return colorStack[ci]; } return ''; }
+    while ((m = re.exec(v))){
+      if (m.index > pos) tokens.push({ type:'text', start:pos, end:m.index, raw:v.slice(pos, m.index), color:curColor(), bold:boldDepth > 0 });
+      var closing = m[1] === '/';
+      var tag = String(m[2] || '').toLowerCase();
+      if (tag === 'strong' || tag === 'b'){
+        if (closing) boldDepth = Math.max(0, boldDepth - 1); else boldDepth++;
+      } else if (tag === 'span'){
+        if (closing){ colorStack.pop(); }
+        else {
+          var cm = /color\s*:\s*([^;"']+)/i.exec(m[3] || '');
+          colorStack.push(cm ? escapeColorHex(cm[1]) : '');
+        }
+      }
+      tokens.push({ type:'tag', start:m.index, end:m.index + m[0].length, raw:m[0] });
+      pos = m.index + m[0].length;
+    }
+    if (pos < v.length) tokens.push({ type:'text', start:pos, end:v.length, raw:v.slice(pos), color:curColor(), bold:boldDepth > 0 });
+    return tokens;
+  }
+  function postSelectionBoldInfo(v, s, e){
+    var tokens = tokenizePostBody(v);
+    var any = false, allBold = true;
+    for (var ti = 0; ti < tokens.length; ti++){
+      var tk = tokens[ti];
+      if (tk.type !== 'text') continue;
+      var a = Math.max(tk.start, s), b = Math.min(tk.end, e);
+      if (b <= a) continue;
+      var seg = tk.raw.slice(a - tk.start, b - tk.start);
+      if (!/\S/.test(seg)) continue;
+      any = true;
+      if (!tk.bold) allBold = false;
+    }
+    return { any: any, allBold: (any && allBold) };
+  }
+  function applyPostBodyBold(){
+    if (!postBody) return;
+    var s = postBody.selectionStart, e = postBody.selectionEnd;
+    var v = postBody.value;
+    if (s === null || e === null || s === e){
+      setMsg('본문에서 굵게 바꿀 글자를 먼저 드래그해서 선택해 주세요.');
+      return;
+    }
+    var info = postSelectionBoldInfo(v, s, e);
+    if (!info.any){
+      setMsg('본문에서 굵게 바꿀 글자를 먼저 드래그해서 선택해 주세요.');
+      return;
+    }
+    var makeBold = !info.allBold;
+    var tokens = tokenizePostBody(v);
+    var chars = [];
+    for (var ti = 0; ti < tokens.length; ti++){
+      var tk = tokens[ti];
+      if (tk.type !== 'text') continue;
+      for (var k = 0; k < tk.raw.length; k++){
+        var rawIdx = tk.start + k;
+        chars.push({ ch: tk.raw.charAt(k), raw: rawIdx, color: tk.color, bold: (rawIdx >= s && rawIdx < e) ? makeBold : tk.bold });
+      }
+    }
+    var out = '';
+    var outRaw = [];
+    var outPos = [];
+    var i = 0;
+    while (i < chars.length){
+      var j = i + 1;
+      while (j < chars.length && chars[j].color === chars[i].color && chars[j].bold === chars[i].bold) j++;
+      if (chars[i].bold) out += '<strong>';
+      if (chars[i].color) out += '<span style="color:' + chars[i].color + '">';
+      for (var k2 = i; k2 < j; k2++){ outRaw.push(chars[k2].raw); outPos.push(out.length); out += chars[k2].ch; }
+      if (chars[i].color) out += '</span>';
+      if (chars[i].bold) out += '</strong>';
+      i = j;
+    }
+    var ns = null, ne = null;
+    for (var q = 0; q < outRaw.length; q++){
+      if (ns === null && outRaw[q] >= s) ns = outPos[q];
+      if (outRaw[q] < e) ne = outPos[q] + 1;
+    }
+    if (ns === null) ns = 0;
+    if (ne === null || ne < ns) ne = ns;
+    postBody.value = out;
+    postBody.focus();
+    try { postBody.setSelectionRange(ns, ne); } catch (eSel) {}
+    syncPostBoldState();
+    setMsg(info.allBold ? '선택한 글자의 굵게를 풀었어요. 게시글을 저장하면 반영돼요.' : '선택한 글자를 굵게 바꿨어요. 게시글을 저장하면 반영돼요.');
+  }
+  function syncPostBoldState(){
+    var btn = document.getElementById('ed-post-bold');
+    if (!btn || !postBody) return;
+    var s = postBody.selectionStart, e = postBody.selectionEnd;
+    var on = false;
+    if (s !== null && e !== null && s !== e) on = postSelectionBoldInfo(postBody.value, s, e).allBold;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
   var postColorWrap = document.getElementById('ed-post-colorbar');
   if (postColorWrap){
+    var postBoldBtn = document.getElementById('ed-post-bold');
+    if (postBoldBtn){
+      postBoldBtn.addEventListener('mousedown', function(ev){ ev.preventDefault(); });
+      postBoldBtn.addEventListener('click', function(){ applyPostBodyBold(); });
+    }
     var pSw = postColorWrap.querySelectorAll('[data-post-color]');
     for (var pci = 0; pci < pSw.length; pci++){
       (function(btn){
@@ -4635,6 +4917,10 @@ window.__DONGHEON_DEFAULT_POSTS__ = [{"id": "sample-1", "title": "고양시 일�
       postColorResetBtn.addEventListener('mousedown', function(ev){ ev.preventDefault(); });
       postColorResetBtn.addEventListener('click', function(){ applyPostBodyColor('', true); });
     }
+  }
+  if (postBody){
+    var postSelEvents = ['select', 'keyup', 'mouseup', 'input', 'focus'];
+    for (var pse = 0; pse < postSelEvents.length; pse++) postBody.addEventListener(postSelEvents[pse], function(){ syncPostBoldState(); });
   }
 
   /* ---------- 초기화 (확인 창 후 리셋) ---------- */

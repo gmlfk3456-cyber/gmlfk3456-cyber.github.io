@@ -1003,6 +1003,17 @@ html[data-photo-filter="original"] .about-media img{ filter:none; }
 }
 .ed-cswatch:hover{ transform:scale(1.12); }
 .ed-cswatch:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+/* 선택한 글자 굵게(B) 토글 버튼 — 색상 바 맨 앞 */
+.ed-boldbtn{
+  min-width:32px; height:30px; padding:0 9px; border-radius:8px;
+  border:1px solid rgba(255,255,255,.6); background:rgba(255,255,255,.16); color:#fff;
+  font-family:Georgia, 'Times New Roman', serif; font-weight:900; font-size:1.02rem; line-height:1; letter-spacing:0;
+  cursor:pointer; flex:none; display:inline-flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.ed-boldbtn:hover{ background:rgba(255,255,255,.28); }
+.ed-boldbtn.is-active{ background:#fff; color:#1B3B2B; border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,.35); }
+.ed-boldbtn:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
 .ed-colorpick{ position:relative; display:inline-flex; align-items:center; gap:4px; min-height:28px; padding:2px 8px 2px 4px; border-radius:999px; background:rgba(255,255,255,.92); color:#1F2A24; font-size:.72rem; font-weight:800; cursor:pointer; overflow:hidden; }
 .ed-colorpick input[type="color"]{ width:24px; height:24px; padding:0; border:0; background:none; cursor:pointer; }
 .ed-colorreset{ min-height:28px; padding:3px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.5); background:rgba(255,255,255,.14); color:#fff; font-family:inherit; font-size:.72rem; font-weight:800; cursor:pointer; }
@@ -1014,6 +1025,9 @@ html[data-photo-filter="original"] .about-media img{ filter:none; }
 .ed-colorbar-post .ed-colorpick{ background:#fff; border:1px solid #D7DED9; color:#28352D; }
 .ed-colorbar-post .ed-colorreset{ border:1px solid #CBD5CF; background:#fff; color:#28352D; }
 .ed-colorbar-post .ed-colorreset:hover{ background:#EEF3F0; }
+.ed-colorbar-post .ed-boldbtn{ height:26px; min-width:28px; padding:0 8px; border:1px solid #CBD5CF; background:#fff; color:#28352D; border-radius:7px; font-size:.95rem; }
+.ed-colorbar-post .ed-boldbtn:hover{ background:#EEF3F0; }
+.ed-colorbar-post .ed-boldbtn.is-active{ background:#1F7A4D; border-color:#1F7A4D; color:#fff; box-shadow:none; }
 
 @media (max-width:760px){
   .btn-hero-phone{ min-height:52px; padding:0 22px; font-size:.96rem; }
