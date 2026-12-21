@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gmlfk3456-cyber.github.io/sitemap.xml
